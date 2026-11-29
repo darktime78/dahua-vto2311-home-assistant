@@ -1,0 +1,48 @@
+{
+  "auto_answer": false,
+  "sip_video": false,
+  "ice_config": {
+    "iceCandidatePoolSize": 0,
+    "iceTransportPolicy": "all",
+    "iceGatheringTimeout": 1000,
+    "rtcpMuxPolicy": "require",
+    "iceServers": []
+  },
+  "users": [
+    {
+      "ha_username": "CHANGE_ME_your_ha_login_name",
+      "display_name": "Me",
+      "extension": "100",
+      "password": "CHANGE_ME_HA_USERS_SIP"
+    },
+    {
+      "ha_username": "tablet",
+      "display_name": "Wall tablet",
+      "extension": "101",
+      "password": "CHANGE_ME_HA_USERS_SIP"
+    }
+  ],
+  "popup_config": {
+    "auto_open": true,
+    "large": true,
+    "buttons": [
+      {
+        "label": "Open door",
+        "icon": "mdi:door-open",
+        "type": "service_call",
+        "data": {
+          "domain": "script",
+          "service": "turn_on",
+          "entity_id": "script.doorbell_open_door"
+        }
+      }
+    ],
+    "extensions": {
+      "8000": {
+        "name": "Front door",
+        "extension": "8000",
+        "camera_entity": "camera.videodoorbell_main"
+      }
+    }
+  }
+}

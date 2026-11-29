@@ -1,0 +1,7 @@
+# Add to /config/configuration.yaml (merge with your existing "homeassistant:" block if you have one)
+
+homeassistant:
+  packages: !include_dir_named packages   # loads /config/packages/doorbell.yaml
+  allowlist_external_dirs:                # lets HA save & send snapshots/videos
+    - /media
+    - /config/www

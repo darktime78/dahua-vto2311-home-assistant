@@ -1,0 +1,12 @@
+# Never commit real secrets / filled-in copies
+secrets.yaml
+*.secret.*
+*.local.*
+private/
+# Generated audio
+*.wav
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+__pycache__/

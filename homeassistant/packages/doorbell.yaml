@@ -1,0 +1,244 @@
+# =====================================================================
+#  Dahua VTO2311R-WP doorbell  ->  chime on RPi + Telegram photo/video
+#  Home Assistant package. Put this file in:  /config/packages/doorbell.yaml
+#
+#  BEFORE USE, replace these 3 placeholders everywhere in this file:
+#    camera.videodoorbell_main                 -> your VTO camera entity (Dahua integration)
+#    binary_sensor.videodoorbell_button_pressed-> your VTO "Button Pressed" sensor
+#    notify.telegram_bot_CHANGE_ME   -> your Telegram chat entity
+#                                       (Developer tools -> States -> filter "notify.")
+#  media_player.vlc_telnet is created by the official VLC add-on.
+# =====================================================================
+
+input_boolean:
+  doorbell_do_not_disturb:
+    name: "Doorbell: do not disturb (no chime)"
+    icon: mdi:bell-off
+
+input_select:
+  doorbell_chime:
+    name: "Doorbell: chime sound"
+    icon: mdi:music-note
+    options:
+      - bell_party.mp3
+      - bell_cartoon.mp3
+      - bell_ragtime.mp3
+      - chime_westminster.mp3
+      - chime_dingdong.mp3
+      - random
+
+# chime sound: pick one in the dashboard, or "random" for a surprise every time
+
+input_number:
+  doorbell_chime_volume:
+    name: "Doorbell: chime volume"
+    icon: mdi:volume-high
+    min: 0
+    max: 1
+    step: 0.05
+    mode: slider
+
+counter:
+  doorbell_rings_today:
+    name: "Doorbell: rings today"
+    icon: mdi:doorbell
+
+shell_command:
+  # keep the last 30 days of doorbell photos/videos on the RPi
+  doorbell_cleanup: "find /media/doorbell -type f -mtime +30 -delete"
+
+automation:
+  # -------------------------------------------------------------------
+  # 1. Someone pressed the call button
+  # -------------------------------------------------------------------
+  - id: doorbell_ring
+    alias: "Doorbell: ring -> chime + Telegram photo + video"
+    mode: single
+    max_exceeded: silent # the VTO sends several events per press; ignore repeats
+    triggers:
+      # a) binary sensor from the Dahua (rroller) integration
+      - trigger: state
+        entity_id: binary_sensor.videodoorbell_button_pressed
+        to: "on"
+        id: sensor
+      # b) raw event, as a fallback (State 1/2 = call started)
+      - trigger: event
+        event_type: dahua_event_received
+        event_data:
+          Code: BackKeyLight
+        id: event
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.id == 'sensor'
+             or (trigger.event.data.data.State | default(0) | int(0)) in [1, 2] }}
+    actions:
+      - variables:
+          ts: "{{ now().strftime('%Y-%m-%d_%H-%M-%S') }}"
+          photo: "/media/doorbell/{{ ts }}.jpg"
+          clip: "/media/doorbell/{{ ts }}.mp4"
+          caption: "🔔 Someone is at the door — {{ now().strftime('%H:%M:%S, %d.%m.%Y') }}"
+      - action: counter.increment
+        target:
+          entity_id: counter.doorbell_rings_today
+
+      - parallel:
+          # ---- Chime through the RPi speaker (3.5 mm jack / USB / HDMI) ----
+          - sequence:
+              - condition: state
+                entity_id: input_boolean.doorbell_do_not_disturb
+                state: "off"
+              - action: media_player.volume_set
+                target:
+                  entity_id: media_player.vlc_telnet
+                data:
+                  volume_level: "{{ states('input_number.doorbell_chime_volume') | float(0.7) }}"
+              - action: media_player.play_media
+                target:
+                  entity_id: media_player.vlc_telnet
+                data:
+                  media_content_id: >-
+                    {% set s = states('input_select.doorbell_chime') %}
+                    {% if s == 'random' %}
+                      {% set s = ['bell_party.mp3', 'bell_cartoon.mp3',
+                                  'bell_ragtime.mp3'] | random %}
+                    {% endif %}
+                    media-source://media_source/local/doorbell_sounds/{{ s }}
+                  media_content_type: music
+
+          # ---- Snapshot -> Telegram, then a 6 s video clip ----
+          - sequence:
+              - action: camera.snapshot
+                target:
+                  entity_id: camera.videodoorbell_main
+                data:
+                  filename: "{{ photo }}"
+              - action: telegram_bot.send_photo
+                data:
+                  entity_id: notify.telegram_bot_CHANGE_ME
+                  file: "{{ photo }}"
+                  caption: "{{ caption }}"
+                  inline_keyboard:
+                    - "🔓 Open door:/doorbell_open, 🔕 Ignore:/doorbell_ignore"
+              - action: camera.record
+                target:
+                  entity_id: camera.videodoorbell_main
+                data:
+                  filename: "{{ clip }}"
+                  duration: 6
+                  lookback: 0
+              - delay: "00:00:08" # recording finishes + file is written
+              - action: telegram_bot.send_video
+                data:
+                  entity_id: notify.telegram_bot_CHANGE_ME
+                  file: "{{ clip }}"
+                  caption: "🎥 Video from the door"
+                  disable_notification: true
+
+          # ---- OPTIONAL: phone "call-like" alert via HA Companion app ----
+          # Uncomment and set your mobile_app service name.
+          # On Android, channel "alarm_stream" rings even in silent mode.
+          # - sequence:
+          #     - action: notify.mobile_app_YOUR_PHONE
+          #       data:
+          #         title: "🔔 Doorbell"
+          #         message: "Someone is at the door"
+          #         data:
+          #           image: "/api/camera_proxy/camera.videodoorbell_main"
+          #           ttl: 0
+          #           priority: high
+          #           channel: alarm_stream
+          #           actions:
+          #             - action: DOORBELL_OPEN
+          #               title: "Open door"
+
+      - delay: "00:00:20" # anti-spam: max one notification per 20 s
+
+  # -------------------------------------------------------------------
+  # 2. Telegram buttons under the photo
+  # -------------------------------------------------------------------
+  - id: doorbell_telegram_buttons
+    alias: "Doorbell: Telegram buttons (open / ignore)"
+    mode: queued
+    triggers:
+      - trigger: event
+        event_type: telegram_callback
+        event_data:
+          command: /doorbell_open
+        id: open
+      - trigger: event
+        event_type: telegram_callback
+        event_data:
+          command: /doorbell_ignore
+        id: ignore
+    actions:
+      - action: telegram_bot.answer_callback_query
+        data:
+          callback_query_id: "{{ trigger.event.data.id }}"
+          message: "{{ 'Opening the door…' if trigger.id == 'open' else 'OK, ignored' }}"
+      - if:
+          - condition: trigger
+            id: open
+        then:
+          - action: dahua.vto_open_door
+            target:
+              entity_id: camera.videodoorbell_main
+            data:
+              door_id: 1
+      - action: telegram_bot.edit_caption
+        data:
+          chat_id: "{{ trigger.event.data.chat_id }}"
+          message_id: "{{ trigger.event.data.message.message_id }}"
+          caption: >
+            {{ trigger.event.data.message.caption }}
+            {{ '✅ Opened by ' if trigger.id == 'open' else '🔕 Ignored by ' }}{{ trigger.event.data.from_first }}
+            at {{ now().strftime('%H:%M:%S') }}
+          inline_keyboard: []
+
+  # -------------------------------------------------------------------
+  # 3. Companion-app button (only if you enabled the optional block)
+  # -------------------------------------------------------------------
+  - id: doorbell_mobile_open
+    alias: "Doorbell: open door from phone notification"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: DOORBELL_OPEN
+    actions:
+      - action: dahua.vto_open_door
+        target:
+          entity_id: camera.videodoorbell_main
+        data:
+          door_id: 1
+
+  # -------------------------------------------------------------------
+  # 4. Housekeeping
+  # -------------------------------------------------------------------
+  - id: doorbell_reset_counter
+    alias: "Doorbell: reset daily counter"
+    triggers:
+      - trigger: time
+        at: "00:00:00"
+    actions:
+      - action: counter.reset
+        target:
+          entity_id: counter.doorbell_rings_today
+      - action: shell_command.doorbell_cleanup
+
+  - id: doorbell_night_mode
+    alias: "Doorbell: quiet chime at night"
+    triggers:
+      - trigger: time
+        at: "22:30:00"
+        id: night
+      - trigger: time
+        at: "08:00:00"
+        id: day
+    actions:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.doorbell_chime_volume
+        data:
+          value: "{{ 0.25 if trigger.id == 'night' else 0.7 }}"

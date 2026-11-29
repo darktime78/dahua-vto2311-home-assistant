@@ -1,0 +1,39 @@
+# Dashboard -> Edit -> Add card -> Manual -> paste this
+type: vertical-stack
+cards:
+  - type: picture-glance
+    title: Front door
+    camera_image: camera.videodoorbell_main
+    camera_view: live
+    entities:
+      - entity: input_boolean.doorbell_do_not_disturb
+      - entity: counter.doorbell_rings_today
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: Open door
+        icon: mdi:door-open
+        tap_action:
+          action: perform-action
+          perform_action: dahua.vto_open_door
+          target:
+            entity_id: camera.videodoorbell_main
+          data:
+            door_id: 1
+          confirmation:
+            text: Open the door?
+      - type: button
+        name: Test chime
+        icon: mdi:bell-ring
+        tap_action:
+          action: perform-action
+          perform_action: media_player.play_media
+          target:
+            entity_id: media_player.vlc_telnet
+          data:
+            media_content_id: media-source://media_source/local/doorbell_sounds/bell_party.mp3
+            media_content_type: music
+  - type: entities
+    entities:
+      - input_select.doorbell_chime
+      - input_number.doorbell_chime_volume

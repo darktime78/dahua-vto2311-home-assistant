@@ -1,0 +1,21 @@
+# =====================================================================
+#  doorbell_sip.yaml - helper for the SIP call popup / call card
+#  Put in /config/packages/ (next to doorbell.yaml) and restart HA.
+#  The "Open door" button in sip-config.json and in the call card runs this script.
+# =====================================================================
+
+script:
+  doorbell_open_door:
+    alias: "Doorbell: open door"
+    icon: mdi:door-open
+    mode: single
+    sequence:
+      - action: dahua.vto_open_door
+        target:
+          entity_id: camera.videodoorbell_main
+        data:
+          door_id: 1
+      - action: persistent_notification.create
+        data:
+          title: "Doorbell"
+          message: "Door opened from the call screen at {{ now().strftime('%H:%M:%S') }}"

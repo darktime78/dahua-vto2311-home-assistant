@@ -1,0 +1,5 @@
+*.mp3 binary
+*.conf text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf

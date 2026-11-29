@@ -1,0 +1,29 @@
+# Dashboard -> Edit -> Add card -> Manual -> paste ONE card at a time.
+# Other options can be changed later in each card's visual editor.
+
+# ---------------------------------------------------------------
+# 1. Call card: answer the doorbell, see the camera, open the door
+#    (good for the wall tablet - put it in a "Panel" view)
+# ---------------------------------------------------------------
+type: custom:sip-call-card
+extensions:
+  "8000":
+    name: Front door
+    override_icon: mdi:doorbell-video
+    camera_entity: camera.videodoorbell_main
+buttons:
+  - label: Open door
+    icon: mdi:door-open
+    type: service_call
+    data:
+      domain: script
+      service: turn_on
+      entity_id: script.doorbell_open_door
+
+# ---------------------------------------------------------------
+# 2. One button: call the doorbell yourself (see and speak to the guest)
+# ---------------------------------------------------------------
+# type: custom:sip-call-button
+# extension: "8000"
+# name: Front door
+# override_icon: mdi:doorbell-video

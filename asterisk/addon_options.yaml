@@ -1,0 +1,19 @@
+# Asterisk add-on -> Configuration tab (switch to "Edit in YAML" and paste)
+# Add-on repository: https://github.com/TECH7Fox/asterisk-hass-addons
+#
+# Use long random passwords. Example to make one (Terminal add-on):
+#   openssl rand -base64 24
+# Never reuse these passwords anywhere else.
+
+ami_password: CHANGE_ME_AMI_PASSWORD        # for the optional Asterisk integration
+auto_add: true                              # one extension per HA person, numbered from 100
+auto_add_secret: CHANGE_ME_HA_USERS_SIP     # SIP password of those auto extensions (used in sip-config.json)
+video_support: false                        # keep off; the popup shows the doorbell camera instead
+register_ingress_entry: true                # lets SIP Core reach Asterisk through HA ingress (no extra ports)
+
+# SSL for Asterisk's own WSS/TLS ports. The SIP card uses ingress, so this is a fallback:
+#  - no DuckDNS / Let's Encrypt  -> generate_ssl_cert: true
+#  - you have Let's Encrypt in /ssl -> generate_ssl_cert: false + certfile/keyfile below
+generate_ssl_cert: true
+# certfile: fullchain.pem
+# keyfile: privkey.pem
