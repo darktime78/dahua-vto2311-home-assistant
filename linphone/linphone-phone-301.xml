@@ -32,7 +32,7 @@
     <entry name="reg_identity" overwrite="true">"Phone" &lt;sip:301@PI_IP&gt;</entry>
     <entry name="reg_proxy" overwrite="true">&lt;sip:PI_IP:5060;transport=udp&gt;</entry>
     <entry name="reg_route" overwrite="true">&lt;sip:PI_IP:5060;transport=udp;lr&gt;</entry>
-    <entry name="reg_expires" overwrite="true">300</entry>
+    <entry name="reg_expires" overwrite="true">120</entry>
     <entry name="reg_sendregister" overwrite="true">1</entry>
     <entry name="publish" overwrite="true">0</entry>
   </section>

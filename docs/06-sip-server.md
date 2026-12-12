@@ -32,7 +32,7 @@ The message stops; nobody answers the call, but the button event usually arrives
 |---|---|
 | 100, 101 … | Home Assistant users (auto) |
 | 8001 | the doorbell |
-| 301, 302 | Linphone on phone / tablet (optional) |
+| 301, 302, 303 | Linphone on phone / SMT156 panel / second phone |
 | 200 | ring group the doorbell calls |
 
 1. Copy [`asterisk/custom/pjsip_custom.conf`](../asterisk/custom/pjsip_custom.conf) to

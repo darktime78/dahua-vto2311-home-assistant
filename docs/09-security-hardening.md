@@ -65,6 +65,11 @@ If the lock is wired straight to the doorbell's relay, someone could open the ou
 and short the wires. Safer: lock relay/controller **inside** the house; enable tamper
 alarms if available.
 
+## Calls only on the home network
+
+See [guide 12](12-local-only-calls.md): LAN-only SIP accounts, no STUN/TURN, Linphone on
+Wi-Fi only, no port forwarding.
+
 ## Home Assistant side
 
 - Strong, unique SIP passwords (no `CHANGE_ME...` left).

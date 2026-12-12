@@ -8,12 +8,13 @@ skipped automatically.
 |---|---|---|---|
 | **SMT156 wall panel** (15.6" Android) | **302** (Linphone) or **101** (Home Assistant popup, [guide 8](08-talk-in-home-assistant.md)) | Linphone first, then the HA call popup | always on, on the wall |
 | **Android phone** | **301** | Linphone | rings even when the phone is locked |
+| Second phone (optional) | **303** | Linphone | same settings as 301 |
 | Home Assistant users | 100, 101 … | SIP Core popup | auto-created by the add-on |
 
 **Start with Linphone on both devices** — it is the quickest way to prove calls and audio
 work. Add the Home Assistant popup on the panel afterwards.
 
-The accounts **301** and **302** are in
+The accounts **301**, **302** and **303** are in
 [`pjsip_custom.conf`](../asterisk/custom/pjsip_custom.conf); the ring group is in
 [`extensions_doorbell_ADD_TO_END.conf`](../asterisk/custom/extensions_doorbell_ADD_TO_END.conf):
 
@@ -21,7 +22,7 @@ The accounts **301** and **302** are in
 [default](+)
 exten => 200,1,NoOp(Doorbell call from ${CALLERID(all)})
  same => n,Set(CALLERID(name)=Front door)
- same => n,Dial(PJSIP/100&PJSIP/101&PJSIP/301&PJSIP/302,40)
+ same => n,Dial(PJSIP/100&PJSIP/101&PJSIP/301&PJSIP/302&PJSIP/303,40)
  same => n,Hangup()
 ```
 

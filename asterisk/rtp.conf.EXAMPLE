@@ -1,0 +1,21 @@
+; =====================================================================
+;  rtp.conf - LOCAL NETWORK ONLY (no STUN / TURN to the internet)
+;
+;  Best way (keeps all other add-on defaults):
+;    1. cp /addon_configs/b35499aa_asterisk/asterisk/default/rtp.conf \
+;          /addon_configs/b35499aa_asterisk/asterisk/custom/rtp.conf
+;    2. In custom/rtp.conf put ";" in front of every stunaddr= and turnaddr= line.
+;    3. Restart the Asterisk add-on.
+;
+;  Only if the default file has no other settings you need, you can use this
+;  minimal version instead (rename to rtp.conf in the custom folder):
+; =====================================================================
+[general]
+rtpstart=10000
+rtpend=20000
+strictrtp=yes
+; ICE stays on for the Home Assistant call popup (WebRTC needs it),
+; but only with local addresses - no public STUN/TURN server:
+icesupport=yes
+;stunaddr=
+;turnaddr=

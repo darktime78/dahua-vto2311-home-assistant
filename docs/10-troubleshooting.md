@@ -16,7 +16,10 @@
 | Log: `Could not create dialog to invalid URI '301'. Is endpoint registered and reachable?` | that device is not logged in — set up Linphone / the popup ([guide 7](07-calls-linphone.md)) |
 | Log: `Everyone is busy/congested at this time (4:0/0/4)` | no device in the ring group was registered |
 | Log: `172.30.32.2 failed to authenticate as 'admin'` | the Home Assistant **Asterisk integration** has a different AMI password than `ami_password` in the add-on — reconfigure it or remove it (not needed for calls) |
-| Log: `Attempt 3 to send STUN request ... timed out` | Asterisk cannot reach a public STUN server; harmless for calls inside your home network |
+| Log: `Attempt 3 to send STUN request ... timed out` | Asterisk waits for a public STUN server before each call (~18 s delay) — switch STUN off ([guide 12](12-local-only-calls.md#2-asterisk-no-stun--turn-also-fixes-the-18-second-call-delay)) |
+| Phone only shows a **missed call**, doorbell says "no one answered" | `Called PJSIP/301` comes many seconds after `Dial(...)` → STUN delay, switch STUN off; raise the doorbell's ring time to 60 s ([guide 12](12-local-only-calls.md)) |
+| Phone goes `Reachable` → `Unreachable` after ~1 minute | Android puts Linphone to sleep: Battery Unrestricted, Keep alive on, expiry 120 s ([guide 11](11-linphone.md)) |
+| Device cannot register although the password is right | its IP is outside `192.168.1.0/24` (or it is on VPN/mobile data) — the LAN-only rule blocks it; adjust the `<-- LAN` lines in `pjsip_custom.conf` if your network differs |
 | Call popup never opens | SIP Core installed + integration added? `ha_username` = login name? extension/password match the add-on? HTTPS? |
 | Popup opens but no sound | microphone permission; doorbell audio G.711A 8 kHz |
 | Popup "Open door" does nothing | `doorbell_sip.yaml` installed? try `"SERVICE_CALL"` |

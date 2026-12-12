@@ -14,6 +14,7 @@ Everything stays on your home network. No Linphone account, no Linphone cloud.
 | SIP port | `5060`, UDP |
 | Phone account | `301` / password `CHANGE_ME_PHONE_SIP` from `pjsip_custom.conf` |
 | Panel account | `302` / password `CHANGE_ME_TABLET_SIP` from `pjsip_custom.conf` |
+| Second phone (optional) | `303` / password `CHANGE_ME_PHONE2_SIP` |
 | Network | phone/panel on the **same Wi-Fi/LAN** as the Pi (or via VPN) |
 
 The accounts 301 and 302 are already defined in
@@ -51,7 +52,7 @@ Open the account (tap its name → settings):
 |---|---|---|
 | SIP proxy / server URI | `<sip:PI_IP:5060;transport=udp>` | the Asterisk add-on |
 | Outbound proxy | **on** | route all calls through the Pi |
-| Registration expiry | `300` s | quick re-registration after Wi-Fi changes |
+| Registration expiry | `120` s | quick re-registration after Wi-Fi changes or sleep |
 | Push notifications | **off** | Linphone push only works with Linphone's own servers, not with your local Asterisk |
 | AVPF | off | not needed |
 
@@ -74,6 +75,7 @@ Open the account (tap its name → settings):
 ### 4. Android settings (important — otherwise the call is missed)
 
 - Settings → Apps → Linphone → **Battery → Unrestricted** (no battery optimization).
+- Settings → Apps → Linphone → **Mobile data → off** (Wi-Fi only; calls are local-only, see [guide 12](12-local-only-calls.md)).
 - Permissions: **Microphone, Camera, Notifications, Phone** → allow.
 - Allow **Display over other apps / full-screen notifications** so the call screen opens.
 - Some brands (Xiaomi, Huawei, Samsung): allow **Autostart** and lock Linphone in the
