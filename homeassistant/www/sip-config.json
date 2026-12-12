@@ -38,9 +38,9 @@
       }
     ],
     "extensions": {
-      "8000": {
+      "8001": {
         "name": "Front door",
-        "extension": "8000",
+        "extension": "8001",
         "camera_entity": "camera.videodoorbell_main"
       }
     }

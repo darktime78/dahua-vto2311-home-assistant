@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------
 type: custom:sip-call-card
 extensions:
-  "8000":
+  "8001":
     name: Front door
     override_icon: mdi:doorbell-video
     camera_entity: camera.videodoorbell_main
@@ -24,6 +24,6 @@ buttons:
 # 2. One button: call the doorbell yourself (see and speak to the guest)
 # ---------------------------------------------------------------
 # type: custom:sip-call-button
-# extension: "8000"
+# extension: "8001"
 # name: Front door
 # override_icon: mdi:doorbell-video

@@ -21,6 +21,20 @@ Requires: Asterisk add-on ([guide 6](06-sip-server.md)), **HTTPS** for Home Assi
    [`homeassistant/dashboards/sip_cards.yaml`](../homeassistant/dashboards/sip_cards.yaml).
 6. Allow the **microphone** for the Home Assistant app / tablet browser.
 
+### On the SMT156 wall panel
+
+1. Log in to Home Assistant on the panel as its own user, e.g. **tablet**, and make it a
+   **person** so the add-on creates an extension for it (check `sip_default.conf`).
+2. Put that user in `sip-config.json` (`ha_username`, `extension`, `auto_add_secret`).
+3. The doorbell's number in `sip-config.json` and `sip_cards.yaml` must match the number it
+   registers with in the Asterisk log — **8001** here. With a wrong number the popup shows
+   no camera and no name.
+4. Keep the dashboard always open with **Fully Kiosk Browser**, over **HTTPS**.
+5. On Android 8–10 panels, update **Android System WebView** from the Play Store; the popup
+   needs a recent WebView for calls.
+6. When the popup works, Linphone's 302 on the panel can be removed — the ring group
+   already calls the panel's Home Assistant extension.
+
 SIP Core connects to the Asterisk add-on through Home Assistant ingress by default, so no
 extra ports or SSL on the SIP server are needed. Home Assistant itself still needs HTTPS
 (Nabu Casa, or DuckDNS + Let's Encrypt) because browsers only allow the microphone on

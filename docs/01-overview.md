@@ -8,7 +8,7 @@
         ▼
  ┌──────────────────┐   SIP call to 200    ┌──────────────────────────┐
  │ VTO2311R-WP      │ ───────────────────▶ │ Asterisk add-on (Pi)     │──▶ HA app / tablet popup (100, 101)
- │ (doorbell, 8000) │                      │ ring group 200           │──▶ Linphone phone/tablet (301, 302)
+ │ (doorbell, 8001) │                      │ ring group 200           │──▶ Linphone phone/tablet (301, 302)
  └──────────────────┘                      └──────────────────────────┘
         │ events, snapshot, RTSP, open door (HTTP API)
         ▼

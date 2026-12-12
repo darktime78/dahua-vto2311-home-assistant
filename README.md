@@ -8,13 +8,14 @@ When a guest presses the call button:
 - 🎵 a **music bell** plays through a speaker on the Raspberry Pi (5 sounds, or random)
 - 📸 **Telegram** gets a photo with **Open door / Ignore** buttons, then a 6-second video
 - 💾 every photo and video is **saved on the Pi** (kept 30 days)
-- 📞 the **Home Assistant app, a wall tablet and Linphone ring like a real call**
+- 📞 the **Home Assistant app, the SMT156 wall panel and Linphone ring like a real call**
   through a SIP server on the Pi, and you can **talk to the guest** and **open the door**
 - 🔒 the doorbell is **hardened**: firewall allowlist, no cloud, minimal services
 
-> Status: all configs are syntax-checked (YAML/JSON). The Dahua integration install was
-> done on the real system; the automations, SIP server and call cards still need to be
-> tested on the device. Entity names and extension numbers may need adjusting — see each guide.
+> Status: all configs are syntax-checked (YAML/JSON). Confirmed on the real system: the
+> Dahua integration install, the doorbell registering to Asterisk as 8001, and the ring
+> group 200 being called. Still to test: answering on Linphone / the SMT156 panel, the call
+> popup, and the Home Assistant automations. Entity names and extension numbers may need adjusting — see each guide.
 
 ## Requirements
 
@@ -54,7 +55,7 @@ When a guest presses the call button:
 4. [Entity names and the button test](docs/04-entities-and-button-test.md)
 5. [Telegram, music bell and the Home Assistant package](docs/05-telegram-bell-package.md)
 6. [SIP server: fix "not connected to server"](docs/06-sip-server.md)
-7. [Receive the call on phone/tablet (Linphone)](docs/07-calls-linphone.md)
+7. [Receive the call on the SMT156 panel and phone (Linphone)](docs/07-calls-linphone.md)
 8. [Talk to the guest in the Home Assistant app / tablet](docs/08-talk-in-home-assistant.md)
 9. [Security hardening of the VTO2311R-WP](docs/09-security-hardening.md)
 10. [Troubleshooting](docs/10-troubleshooting.md)

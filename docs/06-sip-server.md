@@ -31,7 +31,7 @@ The message stops; nobody answers the call, but the button event usually arrives
 | Number | Device |
 |---|---|
 | 100, 101 … | Home Assistant users (auto) |
-| 8000 | the doorbell |
+| 8001 | the doorbell |
 | 301, 302 | Linphone on phone / tablet (optional) |
 | 200 | ring group the doorbell calls |
 
@@ -56,16 +56,16 @@ The message stops; nobody answers the call, but the button event usually arrives
 | Server Type | **DSS Express / DSS Pro** |
 | Server IP | Raspberry Pi IP |
 | Port | 5060 |
-| Username / Password | 8000 / `CHANGE_ME_DOORBELL_SIP` |
+| Username / Password | 8001 / `CHANGE_ME_DOORBELL_SIP` |
 | Domain | VDP (default) |
 | Other fields | empty |
 
-**Local Setting → Basic**: doorbell number **8000**, number to call **200**.
+**Local Setting → Basic**: doorbell number **8001**, number to call **200**.
 Main stream audio: **G.711A, 8000 Hz**.
 
 ### 4. Check
 
-- Asterisk log: the doorbell (8000) registers.
+- Asterisk log: the doorbell (8001) registers.
 - Press the button: no "server" message.
 - Repeat the button test from [guide 4](04-entities-and-button-test.md): `BackKeyLight` appears.
 
