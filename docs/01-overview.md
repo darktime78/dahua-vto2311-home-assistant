@@ -2,24 +2,24 @@
 
 ## How it fits together
 
-```
- Guest presses button
-        │
-        ▼
- ┌──────────────────┐   SIP call to 200    ┌──────────────────────────┐
- │ VTO2311R-WP      │ ───────────────────▶ │ Asterisk add-on (Pi)     │──▶ HA app / tablet popup (100, 101)
- │ (doorbell, 8001) │                      │ ring group 200           │──▶ Linphone phone/tablet (301, 302)
- └──────────────────┘                      └──────────────────────────┘
-        │ events, snapshot, RTSP, open door (HTTP API)
-        ▼
- ┌──────────────────────────────────────────────────────────────┐
- │ Home Assistant – Dahua integration (Videodoorbell)           │
- │  automation "doorbell_ring":                                 │
- │   • music bell on the Pi speaker (VLC add-on)                │
- │   • snapshot → Telegram with Open door / Ignore buttons      │
- │   • 6 s video → Telegram, files saved in /media/doorbell     │
- └──────────────────────────────────────────────────────────────┘
-```
+![Connection scheme](images/connection-scheme.svg)
+
+One button press starts two things in parallel:
+
+1. **Events** – the Dahua integration receives the button press (`BackKeyLight`), the
+   snapshot and the RTSP video over the local HTTP/CGI API and RTSP (port 554).
+2. **SIP call** – the doorbell (8001) calls ring group **200** on the Asterisk add-on
+   (UDP 5060).
+3. The automation `doorbell_ring` plays the **music bell** on the Pi speaker (VLC add-on) …
+4. … and sends a **photo, a 6-second video and Open door / Ignore buttons** to Telegram.
+5. Asterisk rings **Linphone** on the Android phone (301) and, optionally, on the panel (302).
+6. SIP Core shows the **call popup** with the doorbell camera in the Home Assistant
+   dashboard on the **SMT156 panel** (Home Assistant user, ext 101).
+7. **Open door** from Telegram, the popup or the dashboard goes back through the Dahua
+   integration to the doorbell's lock relay.
+
+All devices are on one home network through the switch. The internet is only used for
+Telegram; from outside the home, use a VPN — no port forwarding.
 
 The SIP server is important twice: it lets the doorbell place a call (otherwise it
 announces that it cannot connect to the server), and it makes the doorbell report the

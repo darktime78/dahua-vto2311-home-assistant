@@ -17,6 +17,12 @@ When a guest presses the call button:
 > group 200 being called. Still to test: answering on Linphone / the SMT156 panel, the call
 > popup, and the Home Assistant automations. Entity names and extension numbers may need adjusting — see each guide.
 
+## Connection scheme
+
+![Connection scheme: VTO2311R-WP → Home Assistant → SMT156 panel, Android phone, Telegram](docs/images/connection-scheme.svg)
+
+PNG version: [docs/images/connection-scheme.png](docs/images/connection-scheme.png)
+
 ## Requirements
 
 | Item | Version / note |
