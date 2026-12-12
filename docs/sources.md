@@ -24,5 +24,9 @@
 - Call card – https://tech7fox.github.io/sip-hass-docs/docs/card/cards-popups/call-card
 - Dahua VTO doorbell guide – https://tech7fox.github.io/sip-hass-docs/docs/add-on/guides/devices/dahua_vto_doorbell
 
+## Linphone
+- Linphone remote provisioning – https://wiki.linphone.org/xwiki/wiki/public/view/Lib/Features/Remote%20Provisioning/
+- liblinphone provisioning configuration keys – https://download.linphone.org/snapshots/docs/liblinphone/5.5/c/group__group__provisioning__configuration__key.html
+
 ## Home Assistant
 - telegram_bot.send_photo – https://www.home-assistant.io/actions/telegram_bot.send_photo/

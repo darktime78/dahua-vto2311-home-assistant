@@ -29,6 +29,9 @@ Linphone uses 301/302 because Home Assistant users take the numbers from 100 upw
 
 ## Linphone setup (phone = 301, panel = 302)
 
+Short version below. Full settings (codecs, video, STUN, battery, router) and ready-made
+provisioning files: **[guide 11 – Linphone](11-linphone.md)**.
+
 1. Install **Linphone** from the Play Store. If an older panel firmware does not offer it,
    use **Zoiper** with the same settings.
 2. Linphone → **Use SIP account**:

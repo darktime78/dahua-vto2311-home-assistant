@@ -49,6 +49,7 @@ PNG version: [docs/images/connection-scheme.png](docs/images/connection-scheme.p
 ├── asterisk/
 │   ├── addon_options.yaml             → Asterisk add-on configuration
 │   └── custom/                        → /addon_configs/b35499aa_asterisk/asterisk/custom/
+├── linphone/                          Linphone provisioning files (phone 301, panel 302)
 ├── media/doorbell_sounds/             → /media/doorbell_sounds/  (5 bell MP3s)
 └── tools/                             Scripts that generated the bell sounds
 ```
@@ -65,7 +66,8 @@ PNG version: [docs/images/connection-scheme.png](docs/images/connection-scheme.p
 8. [Talk to the guest in the Home Assistant app / tablet](docs/08-talk-in-home-assistant.md)
 9. [Security hardening of the VTO2311R-WP](docs/09-security-hardening.md)
 10. [Troubleshooting](docs/10-troubleshooting.md)
-11. [Sources](docs/sources.md)
+11. [Linphone: connect to the SIP server on the local network](docs/11-linphone.md)
+12. [Sources](docs/sources.md)
 
 ## Placeholders you must change
 
@@ -77,6 +79,7 @@ Search the repository for `CHANGE_ME` and replace each with your own value:
 | `CHANGE_ME_AMI_PASSWORD`, `CHANGE_ME_HA_USERS_SIP` | asterisk/addon_options.yaml, www/sip-config.json | add-on passwords |
 | `CHANGE_ME_DOORBELL_SIP`, `CHANGE_ME_PHONE_SIP`, `CHANGE_ME_TABLET_SIP` | asterisk/custom/pjsip_custom.conf | SIP passwords |
 | `CHANGE_ME_your_ha_login_name` | www/sip-config.json | your Home Assistant login name |
+| `PI_IP`, `CHANGE_ME_PHONE_SIP`, `CHANGE_ME_TABLET_SIP` | linphone/*.xml | Raspberry Pi IP and the SIP passwords |
 
 Make passwords with `openssl rand -base64 24`, one per device, never reused.
 

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Linphone remote provisioning for the doorbell SIP server (Asterisk add-on on Home Assistant).
+  Account: 302 (SMT156 panel)
+
+  1. Replace every PI_IP with your Raspberry Pi IP, e.g. 192.168.1.50
+  2. Replace CHANGE_ME_TABLET_SIP with the password from asterisk/custom/pjsip_custom.conf
+  3. Copy this file to /config/www/linphone/ and open in Linphone:
+       http://PI_IP:8123/local/linphone/linphone-panel-302.xml
+  4. DELETE the file from /config/www after import - /local/ is readable without login.
+  See docs/11-linphone.md
+-->
+<config xmlns="http://www.linphone.org/xsds/lpconfig.xsd"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.linphone.org/xsds/lpconfig.xsd lpconfig.xsd">
+
+  <!-- apply once, do not download again at every start -->
+  <section name="misc">
+    <entry name="transient_provisioning" overwrite="true">1</entry>
+  </section>
+
+  <!-- local network: no STUN/ICE, no SRTP (Asterisk endpoints use plain RTP) -->
+  <section name="sip">
+    <entry name="keepalive_period" overwrite="true">30000</entry>
+    <entry name="media_encryption" overwrite="true">none</entry>
+    <entry name="stun_enabled" overwrite="true">0</entry>
+    <entry name="default_proxy" overwrite="true">0</entry>
+  </section>
+
+  <!-- SIP account on the Asterisk add-on -->
+  <section name="proxy_0">
+    <entry name="reg_identity" overwrite="true">"SMT156 panel" &lt;sip:302@PI_IP&gt;</entry>
+    <entry name="reg_proxy" overwrite="true">&lt;sip:PI_IP:5060;transport=udp&gt;</entry>
+    <entry name="reg_route" overwrite="true">&lt;sip:PI_IP:5060;transport=udp;lr&gt;</entry>
+    <entry name="reg_expires" overwrite="true">300</entry>
+    <entry name="reg_sendregister" overwrite="true">1</entry>
+    <entry name="publish" overwrite="true">0</entry>
+  </section>
+
+  <section name="auth_info_0">
+    <entry name="username" overwrite="true">302</entry>
+    <entry name="passwd" overwrite="true">CHANGE_ME_TABLET_SIP</entry>
+    <entry name="domain" overwrite="true">PI_IP</entry>
+    <entry name="algorithm" overwrite="true">MD5</entry>
+  </section>
+
+  <!-- G.711A first: same codec as the doorbell, no transcoding -->
+  <section name="audio">
+    <entry name="codec_priority" overwrite="true">pcma,pcmu,opus</entry>
+  </section>
+
+  <!-- H.264 first: the doorbell sends H.264 video -->
+  <section name="video">
+    <entry name="capture" overwrite="true">1</entry>
+    <entry name="display" overwrite="true">1</entry>
+    <entry name="codec_priority" overwrite="true">h264,vp8</entry>
+  </section>
+</config>
