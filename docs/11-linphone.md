@@ -85,6 +85,8 @@ Open the account (tap its name → settings):
 
 ---
 
+> **Panel:** ding-dong ringtone and Linphone on top of the dashboard → [guide 13](13-panel-ringtone-popup.md).
+
 ## Method B – provisioning file (fills everything in automatically)
 
 Ready-made files: [`linphone/linphone-phone-301.xml`](../linphone/linphone-phone-301.xml)

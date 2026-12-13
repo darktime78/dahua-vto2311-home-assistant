@@ -1,0 +1,107 @@
+# =====================================================================
+#  doorbell_panel.yaml - SMT156 wall panel (Fully Kiosk Browser + Linphone)
+#  Put in /config/packages/ and restart Home Assistant.
+#
+#  When the doorbell button is pressed:
+#   1. Linphone is brought to the front on the panel (above the dashboard)
+#   2. chime_dingdong.mp3 plays on the panel speaker (optional switch)
+#   3. after the set time the panel returns to the Home Assistant dashboard,
+#      but only if Linphone is still in front
+#
+#  Needs: Fully Kiosk Browser on the panel with Remote Administration on,
+#  and the "Fully Kiosk Browser" integration added in Home Assistant.
+#
+#  Replace the placeholders (see docs/13-panel-ringtone-popup.md):
+#    CHANGE_ME_PANEL_DEVICE_ID             device ID of the panel (Fully Kiosk device)
+#    media_player.CHANGE_ME_PANEL          Fully Kiosk media player of the panel
+#    sensor.CHANGE_ME_PANEL_foreground_app "Current foreground app" sensor
+#    button.CHANGE_ME_PANEL_bring_to_foreground  "Bring to foreground" button
+#    PI_IP                                 Raspberry Pi IP, e.g. 192.168.1.50
+#  and copy chime_dingdong.mp3 to /config/www/doorbell_sounds/
+# =====================================================================
+
+input_boolean:
+  doorbell_panel_chime:
+    name: "Panel: play chime_dingdong on the panel"
+    icon: mdi:bell-ring
+
+input_number:
+  doorbell_panel_return_delay:
+    name: "Panel: back to dashboard after (seconds)"
+    icon: mdi:timer-outline
+    min: 60
+    max: 600
+    step: 10
+    mode: box
+
+automation:
+  - id: doorbell_panel_popup
+    alias: "Doorbell: panel - Linphone to front + chime"
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.videodoorbell_button_pressed
+        to: "on"
+        id: sensor
+      - trigger: event
+        event_type: dahua_event_received
+        event_data:
+          Code: BackKeyLight
+        id: event
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.id == 'sensor'
+             or (trigger.event.data.data.State | default(0) | int(0)) in [1, 2] }}
+    actions:
+      - parallel:
+          # 1. Linphone above all other windows
+          - action: fully_kiosk.start_application
+            data:
+              device_id: CHANGE_ME_PANEL_DEVICE_ID
+              application: org.linphone
+
+          # 2. chime_dingdong on the panel speaker
+          - sequence:
+              - condition: state
+                entity_id: input_boolean.doorbell_panel_chime
+                state: "on"
+              - action: media_player.volume_set
+                target:
+                  entity_id: media_player.CHANGE_ME_PANEL
+                data:
+                  volume_level: 0.9
+              - action: media_player.play_media
+                target:
+                  entity_id: media_player.CHANGE_ME_PANEL
+                data:
+                  media_content_id: "http://PI_IP:8123/local/doorbell_sounds/chime_dingdong.mp3"
+                  media_content_type: music
+
+      # 3. back to the dashboard after the call (only if Linphone is still in front)
+      - delay:
+          seconds: "{{ states('input_number.doorbell_panel_return_delay') | int(120) }}"
+      - condition: state
+        entity_id: sensor.CHANGE_ME_PANEL_foreground_app
+        state: org.linphone
+      - action: button.press
+        target:
+          entity_id: button.CHANGE_ME_PANEL_bring_to_foreground
+
+  # set a sensible default once (120 s) if the helper is still at its minimum
+  - id: doorbell_panel_default_delay
+    alias: "Doorbell: panel - default return delay"
+    triggers:
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: numeric_state
+        entity_id: input_number.doorbell_panel_return_delay
+        below: 61
+    actions:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.doorbell_panel_return_delay
+        data:
+          value: 120

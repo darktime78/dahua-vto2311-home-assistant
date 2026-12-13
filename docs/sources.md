@@ -29,4 +29,6 @@
 - liblinphone provisioning configuration keys – https://download.linphone.org/snapshots/docs/liblinphone/5.5/c/group__group__provisioning__configuration__key.html
 
 ## Home Assistant
+- Fully Kiosk Browser integration – https://www.home-assistant.io/integrations/fully_kiosk
+- fully_kiosk.start_application – https://www.home-assistant.io/actions/fully_kiosk.start_application/
 - telegram_bot.send_photo – https://www.home-assistant.io/actions/telegram_bot.send_photo/

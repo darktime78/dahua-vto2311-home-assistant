@@ -44,6 +44,7 @@ PNG version: [docs/images/connection-scheme.png](docs/images/connection-scheme.p
 │   ├── configuration_additions.yaml   → merge into /config/configuration.yaml
 │   ├── packages/doorbell.yaml         → /config/packages/  (ring, Telegram, bell, cleanup)
 │   ├── packages/doorbell_sip.yaml     → /config/packages/  (open-door script for the call screen)
+│   ├── packages/doorbell_panel.yaml   → /config/packages/  (panel: Linphone to front + chime)
 │   ├── dashboards/doorbell_card.yaml  → dashboard card (live view, open door, bell settings)
 │   ├── dashboards/sip_cards.yaml      → SIP call card / call button
 │   └── www/sip-config.json            → /config/www/  (SIP Core settings)
@@ -70,7 +71,8 @@ PNG version: [docs/images/connection-scheme.png](docs/images/connection-scheme.p
 10. [Troubleshooting](docs/10-troubleshooting.md)
 11. [Linphone: connect to the SIP server on the local network](docs/11-linphone.md)
 12. [Calls only on the local network](docs/12-local-only-calls.md)
-13. [Sources](docs/sources.md)
+13. [SMT156 panel: chime_dingdong ringtone and Linphone on top](docs/13-panel-ringtone-popup.md)
+14. [Sources](docs/sources.md)
 
 ## Placeholders you must change
 
@@ -83,6 +85,7 @@ Search the repository for `CHANGE_ME` and replace each with your own value:
 | `CHANGE_ME_DOORBELL_SIP`, `CHANGE_ME_PHONE_SIP`, `CHANGE_ME_TABLET_SIP`, `CHANGE_ME_PHONE2_SIP` | asterisk/custom/pjsip_custom.conf | SIP passwords |
 | `CHANGE_ME_your_ha_login_name` | www/sip-config.json | your Home Assistant login name |
 | `PI_IP`, `CHANGE_ME_PHONE_SIP`, `CHANGE_ME_TABLET_SIP` | linphone/*.xml | Raspberry Pi IP and the SIP passwords |
+| `CHANGE_ME_PANEL…`, `PI_IP` | packages/doorbell_panel.yaml | Fully Kiosk device ID and entities of the panel |
 
 Make passwords with `openssl rand -base64 24`, one per device, never reused.
 

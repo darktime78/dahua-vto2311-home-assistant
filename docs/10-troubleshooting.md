@@ -26,5 +26,6 @@
 | Talk button missing (Dahua) | HA 2026.11+, Dahua 3.0.0+, Labs → Two-way audio, HTTPS |
 | Linphone / SMT156 panel does not ring | battery Unrestricted, keep-alive on, same Wi-Fi or VPN, number in the `Dial(...)` list — details in [guide 11](11-linphone.md) |
 | Linphone connected but no / one-way audio | media encryption None, STUN/ICE off, SIP ALG off on the router ([guide 11](11-linphone.md)) |
+| Panel: Linphone stays behind the dashboard / standard ringtone | [guide 13](13-panel-ringtone-popup.md) |
 | Echo | lower speaker volume or use earphones |
 | Locked out of the doorbell web page | firewall allowlist without your PC IP — factory reset |
